@@ -4,15 +4,16 @@ let app = express();
 let cors = require("cors")
 
 let connectDB = require("./config/db.js");
+let boardRoutes = require("./routes/Board.route.js");
+
 connectDB();
 
-app.use(cors())
-app.use(express.json())
+app.use(cors());
+app.use(express.json());
 
-app.get("/", (req,res)=>{
-    res.send("hello world");
-})
+// Routes
+app.use("/api/boards", boardRoutes);
 
-module.exports = app
+module.exports = app;
 
 
